@@ -54,7 +54,7 @@ that are used to build the mangOH distribution/kernel. The steps to follow to bu
 1. Start a leaf shell - such that the fwupdate command works.
 1. From the top level Yocto directory do: fwupdate download build_{bin|src}tmp/deploy/images/swi-mdm9x28-wp/yocto_wp7{7.6}xx.4k.cwe 192.168.2.2 - this includes the rootfs. You can run swicwe to see components packaged in the cwe file.
 
-# Build Process
+## Build Process
 
 A top-level Makefile is used to parse the target to build and look at the environment and decide on the target architecture (wp7{6|7}, wp85, ...) and then add many other options before calling into a meta-swi/build.sh script which converts all these options to bitbake options (see the Yocto development manuals) and then starts the build process. The Makefile has a couple of targets commonly used:
 
