@@ -31,11 +31,11 @@ meta-swi-mdm9x28-wp-bin /home/user/wp77/meta-swi-extras/meta-swi-mdm9x28-wp-bin 
 
 We have added meta-mangoh as priority 40 (the last number on each layer's line) to allow its recipes to override all other layer recipes. Briefly, some of the layers are:
 
-1.     poky - the default recipes from the Yocto/Poky community
-1.     meta-openembedded - the default recipes from the openembedded community
-1.     meta-gplv2 - any GPL V2 licensed reipes
-1.     meta-swi - non proprietary licensed recipes from Sierra
-1.     meta-swi-extras - proprietary licensed recipes from Sierra - only src licensed customers will have source here - otherwise, it will be binaries.
+1. poky - the default recipes from the Yocto/Poky community
+1. meta-openembedded - the default recipes from the openembedded community
+1. meta-gplv2 - any GPL V2 licensed reipes
+1. meta-swi - non proprietary licensed recipes from Sierra
+1. meta-swi-extras - proprietary licensed recipes from Sierra - only src licensed customers will have source here - otherwise, it will be binaries.
 
 To modify the mangoh distribution keep all your changes confined to meta-mangoh recipes as the other meta repositories & poky may change across upgrades to newer versions of Yocto, Qualcomm, or Sierra Wireless (SWI) changes. Finally, if you want to put all your changes in a new layer and thus you do not want to affected by mangOH release upgrades you would need to modify the top-level Makefile and meta-swi/build.sh to add your layer and then add your layer at the top level and override meta-mangoh with a higher priority than 40.
 
@@ -43,10 +43,10 @@ To modify the mangoh distribution keep all your changes confined to meta-mangoh 
 
 Our repository structure is decomposed into 4 git repositories:
 
-1.     https://github.com/mangOH/manifest - manifest to pull in via repo/external gerrit and the base Sierra distribution that includes the base kernel, Legato, and rootfs, and meta-mangoh layer.
-1.     https://github.com/mangOH/meta-mangoh - a mangoh specific layer that adds all the mangOH specific changes on top of the base kernel and rootfs - note we are always using the Yocto overrides mechanism across layers to implement our modifications.
-1.     https://github.com/mangOH/linux-backports - a backports tree to pull in and generate the https://github.com/mangOH/linux-backports-generated tree that is actually used as an artifact in the build - i.e. this artifact is not directly used.
-1.     https://github.com/mangOH/linux-backports-generated - used for Bluetooth and Cypress Wifi builds with the kernel/rootfs. The README file describe how to generate this tree: https://github.com/mangOH/linux-backports-generated/blob/master/README.md
+1. https://github.com/mangOH/manifest - manifest to pull in via repo/external gerrit and the base Sierra distribution that includes the base kernel, Legato, and rootfs, and meta-mangoh layer.
+1. https://github.com/mangOH/meta-mangoh - a mangoh specific layer that adds all the mangOH specific changes on top of the base kernel and rootfs - note we are always using the Yocto overrides mechanism across layers to implement our modifications.
+1. https://github.com/mangOH/linux-backports - a backports tree to pull in and generate the https://github.com/mangOH/linux-backports-generated tree that is actually used as an artifact in the build - i.e. this artifact is not directly used.
+1. https://github.com/mangOH/linux-backports-generated - used for Bluetooth and Cypress Wifi builds with the kernel/rootfs. The README file describe how to generate this tree: https://github.com/mangOH/linux-backports-generated/blob/master/README.md
 
 that are used to build the mangOH distribution/kernel. The steps to follow to build the distribution with no changes are (we are assuming that you are working on Linux, preferably Ubuntu based):
 
@@ -58,13 +58,13 @@ that are used to build the mangOH distribution/kernel. The steps to follow to bu
 
 A top-level Makefile is used to parse the target to build and look at the environment and decide on the target architecture (wp7{6|7}, wp85, ...) and then add many other options before calling into a meta-swi/build.sh script which converts all these options to bitbake options (see the Yocto development manuals) and then starts the build process. The Makefile has a couple of targets commonly used:
 
-1.     image_bin - if one has a binary only license for proprietary code then this is the only option to build for the target. Creates a build_bin directory at the top-level that stores all artifacts.
-1.     image_src - of one has a source license for proprietary code then this is also an option to build for the target. Creates a build_src directory at the top-level that stores all artifacts. This is an unlikely option for most users.
-1.     clean - blows away the build_{bin|src} directories.
-1.     toolchain_{bin|src} - to build the toolchain for the repo target you are in.
-1.     dev_{bin|src} - forks a bitbake development shell to allow to do commands such as:
-  1.         bitbake -c menuconfig -f linux-quic - to modify the Linux kernel .config for your build and then bitbake linux-quic -c diffconfig to generate a ".cfg" file to add a kernel config patch to meta-mangoh.
-  1.         See what bitbake environment variables are defined by bitbake -e linux-quic
+1. image_bin - if one has a binary only license for proprietary code then this is the only option to build for the target. Creates a build_bin directory at the top-level that stores all artifacts.
+1. image_src - of one has a source license for proprietary code then this is also an option to build for the target. Creates a build_src directory at the top-level that stores all artifacts. This is an unlikely option for most users.
+1. clean - blows away the build_{bin|src} directories.
+1. toolchain_{bin|src} - to build the toolchain for the repo target you are in.
+1. dev_{bin|src} - forks a bitbake development shell to allow to do commands such as:
+  1. bitbake -c menuconfig -f linux-quic - to modify the Linux kernel .config for your build and then bitbake linux-quic -c diffconfig to generate a ".cfg" file to add a kernel config patch to meta-mangoh.
+  1. See what bitbake environment variables are defined by bitbake -e linux-quic
 
 If one has gone through the Yocto manuals one can use the 2 main Yocto recipes (linux-quic_git.bb & mdm9x28-image-minimal.bb) via bitbake tasks to manually build everything.  linux-quic_git.bb and all the .bbappend's build the core kernel/rootfs and mdm9x28-image-minimal.bb is used to package everything to ubifs & then squashfs (it uses the core poky minimal recipes to do its work). Security is used across both recipes via dm-verity.
 
