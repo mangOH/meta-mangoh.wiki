@@ -78,4 +78,4 @@ To modify the rootfs, with changes to an existing package you will need to ident
 
 Here is high-level diagram of the pieces that are used to build our mangOH distribution:
 
-![](images/)
+![](images/building.svg)
