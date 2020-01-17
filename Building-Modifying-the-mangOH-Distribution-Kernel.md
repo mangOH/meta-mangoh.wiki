@@ -2,7 +2,7 @@ The meta-mangoh repository contains the mangOH project's Yocto layer for constru
 
 The steps below define the mechanism we used to build the mangOH distribution/kernel. In the embedded Linux world, the distribution is usually referred to as the rootfs and that, and the kernel are what we are building below. On mangOH, this rootfs/kernel runs from squashfs (i.e. a read-only rootfs). We are using Yocto to build our rootfs/kernel. Please familiarize yourself with the [Yocto development manuals]( https://www.yoctoproject.org/docs/archived-documents/) (we are currently on Yocto 2.5) and [Kernel development manuals](https://www.kernel.org/doc/html/latest/) before proceeding. Note, for mangOH development all one needs to do is follow the [mangOH Getting Started Guide](https://mangoh.io/mangoh-yellow-resources-getting-started) and then the [README.md of the primary mangOH github repository](https://github.com/mangOH/mangOH/blob/master/README.md). Modification of the distribution is needed only if you need to change the rootfs/kernel. For most kernel drivers one does not need built-in or loadable drivers built with the kernel, thus if you have a kernel driver that you need to add that can work successfully out of kernel, then just follow the development steps for mangOH and Legato development at https://docs.legato.io/latest/ and build your modules and place them in the proper .mdef and/or .sdef files and update the target as needed.
 
-# Yocto Layering Note
+## Yocto Layering Note
 
 We have used the layering mechanism with override's to the base kernel /rootfs with meta-mangoh to drive all of our changes. This is the output of the layering from bitbake for our build environment:
 
@@ -39,7 +39,7 @@ We have added meta-mangoh as priority 40 (the last number on each layer's line) 
 
 To modify the mangoh distribution keep all your changes confined to meta-mangoh recipes as the other meta repositories and poky may change across upgrades to newer versions of Yocto, Qualcomm, or Sierra Wireless (SWI) changes. Finally, if you want to put all your changes in a new layer and thus you do not want to affected by mangOH release upgrades you would need to modify the top-level Makefile and meta-swi/build.sh to add your layer and then add your layer at the top level and override meta-mangoh with a higher priority than 40.
 
-# Repository Structure
+## Repository Structure
 
 Our repository structure is decomposed into 4 git repositories:
 
@@ -68,11 +68,11 @@ A top-level Makefile is used to parse the target to build and look at the enviro
 
 If one has gone through the Yocto manuals one can use the 2 main Yocto recipes (linux-quic_git.bb & mdm9x28-image-minimal.bb) via bitbake tasks to manually build everything.  linux-quic_git.bb and all the .bbappend's build the core kernel/rootfs and mdm9x28-image-minimal.bb is used to package everything to ubifs & then squashfs (it uses the core poky minimal recipes to do its work). Security is used across both recipes via dm-verity.
 
-# Modifying the Kernel
+## Modifying the Kernel
 
 We had two kernel network subsystems (Bluetooth drivers for BlueZ 5.52 and Cypress Wifi) needing to use a newer kernel so we have leveraged the kernel backports system to generate as a recipe through the meta-mangoh after the regular Kernel config. Thus, if if you need a Kernel config mod that is not in Bluetooth or Wifi use bitbake menuconfig/diffconfig to generate a kernel ".cfg" patch and then add it to the [linux-quic recipe bbapend file](https://github.com/mangOH/meta-mangoh/blob/master/recipes-kernel/linux/linux-quic_git.bbappend) otherwise you will need to add the cfg patch to the [defconfig for mangoh-yellow](https://github.com/mangOH/linux-backports/blob/swi_4.14.y/backport/defconfigs/mangoh-yellow). To build the backport-generated tree is a long drawn out process as described in [mangOH Yellow linux-backports-generated process](https://github.com/mangOH/linux-backports-generated/blob/master/README.md) and is based on the kernel backports system described in [Kernel backports wiki](https://backports.wiki.kernel.org/). We have not written a recipe to automatically generate the backport-generated tree as an temporary artifact, though this possible, instead we have used the checked in backports-generated tree in [linux-backports-generated repository](https://github.com/mangOH/linux-backports-generated) in our build recipe on line 22 of the [backports recipe](https://github.com/mangOH/meta-mangoh/blob/master/recipes-kernel/backports/backports_4.14.bb). Please substitute this SRC_URI with your own generated backports tree as described in comments on lines 12 - 18 of the same file to modify Bluetooth or Cypress Wifi. To add kernel patches the same analogy exists: is it in the Bluetooth or Wifi subsystems then you need to generate the backports tree, otherwise add patches as seen in [linux-quic recipe bbapend file](https://github.com/mangOH/meta-mangoh/blob/master/recipes-kernel/linux/linux-quic_git.bbappend).
 
-# Modifying the Rootfs
+## Modifying the Rootfs
 
 To modify the rootfs, with changes to an existing package you will need to identify which metadata repository holds the recipe to build that rootfs component and either modify the relevant files: files (if file mods) or the relevant recipe file with a .bbappend (if logic or config changes). Note many components are built hierarchically with a combination of recipes from poky to meta-swi to meta-mangoh, with each overriding each other based on priority, so you will have to decide where you want to make the change. We strongly suggest you stick to your own defined layer or to meta-mangoh so that you are not affected by all changes in the other lower layer metadata repositories during an upgrade.
 
