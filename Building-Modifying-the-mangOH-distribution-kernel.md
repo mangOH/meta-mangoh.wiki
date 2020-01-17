@@ -1,6 +1,6 @@
 The meta-mangoh repository contains the mangOH project's Yocto layer for construction of the mangOH Yellow's embedded Linux distribution.
 
-The steps below define the mechanism we used to build the mangOH distribution/kernel. In the embedded Linux world, the distribution is usually referred to as the rootfs and that, and the kernel are what we are building below. On mangOH, this rootfs/kernel runs from squashfs (i.e. a read-only rootfs). We are using Yocto to build our rootfs/kernel. Please familiarize yourself with Yocto Development Manuals at https://www.yoctoproject.org/docs/archived-documents/ (we are currently on Yocto 2.5) and kernel development manuals at https://www.kernel.org/doc/html/latest/ before proceeding. Note, for mangOH development all one needs to do is follow the mangOH Getting Started Guide: https://mangoh.io/mangoh-yellow-resources-getting-started and then the README.md of the primary mangOH github repository: https://github.com/mangOH/mangOH/blob/master/README.md. Modification of the distribution is needed only if you need to change the rootfs/kernel. For most kernel drivers one does not need built-in or loadable drivers built with the kernel, thus if you have a kernel driver that you need to add that can work successfully out of kernel, then just follow the development steps for mangOH and Legato development at https://docs.legato.io/latest/ and build your modules and place them in the proper .mdef and/or .sdef files and update the target as needed.
+The steps below define the mechanism we used to build the mangOH distribution/kernel. In the embedded Linux world, the distribution is usually referred to as the rootfs and that, and the kernel are what we are building below. On mangOH, this rootfs/kernel runs from squashfs (i.e. a read-only rootfs). We are using Yocto to build our rootfs/kernel. Please familiarize yourself with the [Yocto development manuals]( https://www.yoctoproject.org/docs/archived-documents/) (we are currently on Yocto 2.5) and [Kernel development manuals](https://www.kernel.org/doc/html/latest/) before proceeding. Note, for mangOH development all one needs to do is follow the [mangOH Getting Started Guide](https://mangoh.io/mangoh-yellow-resources-getting-started) and then the [README.md of the primary mangOH github repository](https://github.com/mangOH/mangOH/blob/master/README.md). Modification of the distribution is needed only if you need to change the rootfs/kernel. For most kernel drivers one does not need built-in or loadable drivers built with the kernel, thus if you have a kernel driver that you need to add that can work successfully out of kernel, then just follow the development steps for mangOH and Legato development at https://docs.legato.io/latest/ and build your modules and place them in the proper .mdef and/or .sdef files and update the target as needed.
 
 # Yocto Layering Note
 
@@ -50,9 +50,9 @@ Our repository structure is decomposed into 4 git repositories:
 
 that are used to build the mangOH distribution/kernel. The steps to follow to build the distribution with no changes are (we are assuming that you are working on Linux, preferably Ubuntu based):
 
-1.     repo init based on target architecture (wp77/76) from https://github.com/mangOH/manifest and follow the README instructions
-1.     Start a leaf shell - such that the fwupdate command works.
-1.     from the top level Yocto directory do: fwupdate download build_{bin|src}tmp/deploy/images/swi-mdm9x28-wp/yocto_wp7{7.6}xx.4k.cwe 192.168.2.2 - this includes the rootfs. You can run swicwe to see components packaged in the cwe file.
+1. repo init based on target architecture (wp77/76) from https://github.com/mangOH/manifest and follow the README instructions
+1. Start a leaf shell - such that the fwupdate command works.
+1. From the top level Yocto directory do: fwupdate download build_{bin|src}tmp/deploy/images/swi-mdm9x28-wp/yocto_wp7{7.6}xx.4k.cwe 192.168.2.2 - this includes the rootfs. You can run swicwe to see components packaged in the cwe file.
 
 # Build Process
 
